@@ -1,6 +1,6 @@
 Name:           mokutil
 Version:        0.3.0
-Release:        9%{?dist}
+Release:        11%{?dist}
 Epoch:          1
 Summary:        Tool to manage UEFI Secure Boot MoK Keys
 License:        GPLv3+
@@ -23,6 +23,7 @@ Patch0008: 0008-Fix-typo-in-error-message-when-the-system-lacks-Secu.patch
 Patch0009: 0009-list_keys_in_var-check-errno-correctly-not-ret-twice.patch
 Patch0010: 0010-generate_hash-generate_pw_hash-don-t-use-strlen-for-.patch
 Patch0011: 0011-Fix-a-integer-comparison-sign-issue.patch
+Patch0012: 0012-initial-mok-variables-code.patch
 
 %description
 mokutil provides a tool to manage keys for Secure Boot through the MoK
@@ -57,6 +58,16 @@ make PREFIX=%{_prefix} LIBDIR=%{_libdir} DESTDIR=%{buildroot} install
 %{_datadir}/bash-completion/completions/mokutil
 
 %changelog
+* Tue Jan 05 2021 Javier Martinez Canillas <javierm@redhat.com> - 0.3.0-11
+- Bump NVR for brew to build the package
+  Related: rhbz##1907418
+
+* Wed Dec 30 2020 Javier Martinez Canillas <javierm@redhat.com> - 0.3.0-10
+- Add mokutil code to consume data from /sys/firmware/efi/mok-variables/
+  as well as attempting to consume numbered mok variables from efivarfs
+  when mok-variables aren't present (pjones)
+  Resolves: rhbz#1907418
+
 * Tue Jul 24 2018 Peter Jones <pjones@redhat.com> - 0.3.0-9
 - Minor obsoletes fix
 - Import some fixes from upstream
