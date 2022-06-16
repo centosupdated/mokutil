@@ -1,4 +1,4 @@
-From 698994102afcbbe16e65930a09e0df5248c4d200 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Wed, 17 Mar 2021 14:38:57 +0100
 Subject: [PATCH] mokutil: Add option to print the UEFI SBAT variable content
@@ -16,32 +16,12 @@ previous processing.
 
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
- man/mokutil.1 |  5 +++++
  src/mokutil.c | 33 +++++++++++++++++++++++++++++++++
+ man/mokutil.1 |  5 +++++
  2 files changed, 38 insertions(+)
 
-diff --git a/man/mokutil.1 b/man/mokutil.1
-index 25fe8b433da..446298763ad 100644
---- a/man/mokutil.1
-+++ b/man/mokutil.1
-@@ -73,6 +73,8 @@ mokutil \- utility to manipulate machine owner keys
- .br
- \fBmokutil\fR [--dbx]
- .br
-+\fBmokutil\fR [--sbat]
-+.br
- 
- .SH DESCRIPTION
- \fBmokutil\fR is a tool to import or delete the machines owner keys
-@@ -173,3 +175,6 @@ List the keys in the secure boot signature store (db)
- \fB--dbx\fR
- List the keys in the secure boot blacklist signature store (dbx)
- .TP
-+\fB--sbat\fR
-+List the entries in the Secure Boot Advanced Targeting store (SBAT)
-+.TP
 diff --git a/src/mokutil.c b/src/mokutil.c
-index b66c1b8b5a7..0c25ae5033d 100644
+index b66c1b8..0c25ae5 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -84,6 +84,7 @@
@@ -119,6 +99,23 @@ index b66c1b8b5a7..0c25ae5033d 100644
  		default:
  			print_help ();
  			break;
--- 
-2.29.2
-
+diff --git a/man/mokutil.1 b/man/mokutil.1
+index 25fe8b4..4462987 100644
+--- a/man/mokutil.1
++++ b/man/mokutil.1
+@@ -73,6 +73,8 @@ mokutil \- utility to manipulate machine owner keys
+ .br
+ \fBmokutil\fR [--dbx]
+ .br
++\fBmokutil\fR [--sbat]
++.br
+ 
+ .SH DESCRIPTION
+ \fBmokutil\fR is a tool to import or delete the machines owner keys
+@@ -173,3 +175,6 @@ List the keys in the secure boot signature store (db)
+ \fB--dbx\fR
+ List the keys in the secure boot blacklist signature store (dbx)
+ .TP
++\fB--sbat\fR
++List the entries in the Secure Boot Advanced Targeting store (SBAT)
++.TP

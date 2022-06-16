@@ -1,4 +1,4 @@
-From b7a6c0a7ee8e66c5daa377d2e6f59461ed34f3bf Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Gary Lin <glin@suse.com>
 Date: Tue, 25 May 2021 12:46:03 +0200
 Subject: [PATCH] mokutil: remove "--simple-hash"
@@ -9,11 +9,11 @@ Remove the code to reduce the code size.
 
 Signed-off-by: Gary Lin <glin@suse.com>
 ---
- src/mokutil.c | 87 +++++----------------------------------------------
+ src/mokutil.c | 87 +++++------------------------------------------------------
  1 file changed, 7 insertions(+), 80 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index 252dc7a327f..563e585979b 100644
+index 252dc7a..563e585 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -76,7 +76,6 @@
@@ -255,6 +255,3 @@ index 252dc7a327f..563e585979b 100644
  			ret = reset_moks (ENROLL_BLACKLIST, hash_file, use_root_pw);
  			break;
  		case TEST_KEY | MOKX:
--- 
-2.31.1
-

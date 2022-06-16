@@ -1,4 +1,4 @@
-From 256639accc910e60496fffef96128dc1afd0fa3a Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Wed, 17 Mar 2021 14:49:21 +0100
 Subject: [PATCH] mokutil: add mok-variables parsing support
@@ -10,11 +10,11 @@ variables.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- src/mokutil.c | 175 +++++++++++++++++++++++++++++++++++++++++++-------
+ src/mokutil.c | 175 ++++++++++++++++++++++++++++++++++++++++++++++++++--------
  1 file changed, 151 insertions(+), 24 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index 0c25ae5033d..252dc7a327f 100644
+index 0c25ae5..252dc7a 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -251,6 +251,63 @@ signature_size (const efi_guid_t *hash_type)
@@ -112,14 +112,11 @@ index 0c25ae5033d..252dc7a327f 100644
  
 -		fprintf (stderr, "Failed to read %s: %m\n", var_name);
 -		return -1;
--	}
 +		ret = efi_get_variable (guid, varname, &data, &data_sz,
 +					&attributes);
 +		if (ret < 0)
 +			return 0;
- 
--	ret = list_keys (data, data_size);
--	free (data);
++
 +		ret = list_keys (data, data_sz);
 +		free(data);
 +		/*
@@ -131,8 +128,11 @@ index 0c25ae5033d..252dc7a327f 100644
 +			return 0;
 +		if (ret > 0)
 +			return ret;
-+	}
+ 	}
  
+-	ret = list_keys (data, data_size);
+-	free (data);
+-
 -	return ret;
 +	return 0;
  }
@@ -236,6 +236,3 @@ index 0c25ae5033d..252dc7a327f 100644
  static int
  is_valid_request (const efi_guid_t *type, void *mok, uint32_t mok_size,
  		  MokRequest req)
--- 
-2.29.2
-

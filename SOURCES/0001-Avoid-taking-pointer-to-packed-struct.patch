@@ -1,4 +1,4 @@
-From 19e8c9071b3d9306ca7b7329b313b31f86c2936d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Harry Youd <harry@harryyoud.co.uk>
 Date: Wed, 31 Jul 2019 19:44:53 +0100
 Subject: [PATCH] Avoid taking pointer to packed struct
@@ -112,6 +112,3 @@ index e2d567d..8892613 100644
  			continue;
  
  		/* Dump X509 certificate to files */
--- 
-2.21.0
-
