@@ -1,7 +1,7 @@
-From 951daed3f98e9a3de2bc36cd82525cdbf7595e3e Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 14 Jun 2016 10:19:43 -0400
-Subject: [PATCH 06/10] mokutil: be explicit about file modes in all cases.
+Subject: [PATCH] mokutil: be explicit about file modes in all cases.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
@@ -9,7 +9,7 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index d2c52b4caaf..d554f6cca21 100644
+index d2c52b4..d554f6c 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -574,7 +574,8 @@ delete_data_from_list (const efi_guid_t *var_guid, const char *var_name,
@@ -32,6 +32,3 @@ index d2c52b4caaf..d554f6cca21 100644
  			switch (req) {
  			case ENROLL_MOK:
  				fprintf (stderr, "Failed to enroll new keys\n");
--- 
-2.17.1
-
