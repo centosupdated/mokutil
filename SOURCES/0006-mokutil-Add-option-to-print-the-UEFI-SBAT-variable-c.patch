@@ -1,4 +1,4 @@
-From 698994102afcbbe16e65930a09e0df5248c4d200 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Wed, 17 Mar 2021 14:38:57 +0100
 Subject: [PATCH] mokutil: Add option to print the UEFI SBAT variable content
@@ -16,43 +16,23 @@ previous processing.
 
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
- man/mokutil.1 |  5 +++++
  src/mokutil.c | 33 +++++++++++++++++++++++++++++++++
+ man/mokutil.1 |  5 +++++
  2 files changed, 38 insertions(+)
 
-diff --git a/man/mokutil.1 b/man/mokutil.1
-index 25fe8b433da..446298763ad 100644
---- a/man/mokutil.1
-+++ b/man/mokutil.1
-@@ -73,6 +73,8 @@ mokutil \- utility to manipulate machine owner keys
- .br
- \fBmokutil\fR [--dbx]
- .br
-+\fBmokutil\fR [--sbat]
-+.br
- 
- .SH DESCRIPTION
- \fBmokutil\fR is a tool to import or delete the machines owner keys
-@@ -173,3 +175,6 @@ List the keys in the secure boot signature store (db)
- \fB--dbx\fR
- List the keys in the secure boot blacklist signature store (dbx)
- .TP
-+\fB--sbat\fR
-+List the entries in the Secure Boot Advanced Targeting store (SBAT)
-+.TP
 diff --git a/src/mokutil.c b/src/mokutil.c
-index b66c1b8b5a7..0c25ae5033d 100644
+index a9d97f4..dba77c9 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
-@@ -84,6 +84,7 @@
- #define DELETE_HASH        (1 << 22)
- #define VERBOSITY          (1 << 23)
- #define TIMEOUT            (1 << 24)
-+#define LIST_SBAT          (1 << 25)
+@@ -83,6 +83,7 @@
+ #define DELETE_HASH        (1 << 21)
+ #define VERBOSITY          (1 << 22)
+ #define TIMEOUT            (1 << 23)
++#define LIST_SBAT          (1 << 24)
  
  #define DEFAULT_CRYPT_METHOD SHA512_BASED
  #define DEFAULT_SALT_SIZE    SHA512_SALT_MAX
-@@ -176,6 +177,7 @@ print_help ()
+@@ -173,6 +174,7 @@ print_help ()
  	printf ("  --db\t\t\t\t\tList the keys in db\n");
  	printf ("  --dbx\t\t\t\t\tList the keys in dbx\n");
  	printf ("  --timeout <-1,0..0x7fff>\t\tSet the timeout for MOK prompt\n");
@@ -60,7 +40,7 @@ index b66c1b8b5a7..0c25ae5033d 100644
  	printf ("\n");
  	printf ("Supplimentary Options:\n");
  	printf ("  --hash-file <hash file>\t\tUse the specific password hash\n");
-@@ -1598,6 +1600,31 @@ error:
+@@ -1557,6 +1559,31 @@ error:
  	return ret;
  }
  
@@ -92,7 +72,7 @@ index b66c1b8b5a7..0c25ae5033d 100644
  static int
  revoke_request (MokRequest req)
  {
-@@ -2187,6 +2214,7 @@ main (int argc, char *argv[])
+@@ -2133,6 +2160,7 @@ main (int argc, char *argv[])
  			{"kek",                no_argument,       0, 0  },
  			{"db",                 no_argument,       0, 0  },
  			{"dbx",                no_argument,       0, 0  },
@@ -100,7 +80,7 @@ index b66c1b8b5a7..0c25ae5033d 100644
  			{"timeout",            required_argument, 0, 0  },
  			{0, 0, 0, 0}
  		};
-@@ -2271,6 +2299,8 @@ main (int argc, char *argv[])
+@@ -2217,6 +2245,8 @@ main (int argc, char *argv[])
  				} else {
  					db_name = DBX;
  				}
@@ -109,7 +89,7 @@ index b66c1b8b5a7..0c25ae5033d 100644
  			} else if (strcmp (option, "timeout") == 0) {
  				command |= TIMEOUT;
  				timeout = strdup (optarg);
-@@ -2543,6 +2573,9 @@ main (int argc, char *argv[])
+@@ -2470,6 +2500,9 @@ main (int argc, char *argv[])
  		case TIMEOUT:
  			ret = set_timeout (timeout);
  			break;
@@ -119,6 +99,23 @@ index b66c1b8b5a7..0c25ae5033d 100644
  		default:
  			print_help ();
  			break;
--- 
-2.29.2
-
+diff --git a/man/mokutil.1 b/man/mokutil.1
+index 7cee5da..1f82ff1 100644
+--- a/man/mokutil.1
++++ b/man/mokutil.1
+@@ -71,6 +71,8 @@ mokutil \- utility to manipulate machine owner keys
+ .br
+ \fBmokutil\fR [--dbx]
+ .br
++\fBmokutil\fR [--sbat]
++.br
+ 
+ .SH DESCRIPTION
+ \fBmokutil\fR is a tool to import or delete the machines owner keys
+@@ -166,3 +168,6 @@ List the keys in the secure boot signature store (db)
+ \fB--dbx\fR
+ List the keys in the secure boot blacklist signature store (dbx)
+ .TP
++\fB--sbat\fR
++List the entries in the Secure Boot Advanced Targeting store (SBAT)
++.TP
