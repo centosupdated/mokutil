@@ -1,6 +1,6 @@
 Name:           mokutil
 Version:        0.3.0
-Release:        11%{?dist}
+Release:        12%{?dist}
 Epoch:          1
 Summary:        Tool to manage UEFI Secure Boot MoK Keys
 License:        GPLv3+
@@ -9,21 +9,11 @@ ExclusiveArch:  %{ix86} x86_64 aarch64
 BuildRequires:  autoconf automake gnu-efi git openssl-devel openssl
 BuildRequires:  efivar-devel >= 31-1
 Source0:        https://github.com/lcp/mokutil/archive/%{version}.tar.gz
+Source1:        mokutil.patches
 Conflicts:      shim < 0.8-1%{?dist}
 Obsoletes:      mokutil <= 1:0.3.0-1
 
-Patch0001: 0001-Fix-the-potential-buffer-overflow.patch
-Patch0002: 0002-Fix-the-32bit-signedness-comparison.patch
-Patch0003: 0003-Build-with-fshort-wchar-so-toggle-passwords-work-rig.patch
-Patch0004: 0004-Don-t-allow-sha1-on-the-mokutil-command-line.patch
-Patch0005: 0005-Make-all-efi_guid_t-const.patch
-Patch0006: 0006-mokutil-be-explicit-about-file-modes-in-all-cases.patch
-Patch0007: 0007-Add-bash-completion-file.patch
-Patch0008: 0008-Fix-typo-in-error-message-when-the-system-lacks-Secu.patch
-Patch0009: 0009-list_keys_in_var-check-errno-correctly-not-ret-twice.patch
-Patch0010: 0010-generate_hash-generate_pw_hash-don-t-use-strlen-for-.patch
-Patch0011: 0011-Fix-a-integer-comparison-sign-issue.patch
-Patch0012: 0012-initial-mok-variables-code.patch
+%include %{SOURCE1}
 
 %description
 mokutil provides a tool to manage keys for Secure Boot through the MoK
@@ -58,6 +48,10 @@ make PREFIX=%{_prefix} LIBDIR=%{_libdir} DESTDIR=%{buildroot} install
 %{_datadir}/bash-completion/completions/mokutil
 
 %changelog
+* Mon Mar 28 2022 Robbie Harwood <rharwood@redhat.com> - 1:0.3.0-12
+- Add ability to set fallback verbose mode
+- Resolves: #2030704
+
 * Tue Jan 05 2021 Javier Martinez Canillas <javierm@redhat.com> - 0.3.0-11
 - Bump NVR for brew to build the package
   Related: rhbz##1907418

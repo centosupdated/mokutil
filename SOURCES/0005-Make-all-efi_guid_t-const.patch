@@ -1,7 +1,7 @@
-From eba569a8e6c33f07042758cbfa1706d7339464e1 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Gary Lin <glin@suse.com>
 Date: Wed, 13 Jan 2016 16:05:21 +0800
-Subject: [PATCH 05/10] Make all efi_guid_t const
+Subject: [PATCH] Make all efi_guid_t const
 
 All UEFI GUIDs defined in efivar are const. Declare all of them const
 to make gcc happy.
@@ -12,7 +12,7 @@ Signed-off-by: Gary Lin <glin@suse.com>
  1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index 1fb34f9d3aa..d2c52b4caaf 100644
+index 1fb34f9..d2c52b4 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -200,7 +200,7 @@ efichar_from_char (efi_char16_t *dest, const char *src, size_t dest_len)
@@ -82,6 +82,3 @@ index 1fb34f9d3aa..d2c52b4caaf 100644
  		    MokRequest req)
  {
  	uint8_t *authvar_data;
--- 
-2.17.1
-

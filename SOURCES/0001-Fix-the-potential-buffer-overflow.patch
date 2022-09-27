@@ -1,7 +1,7 @@
-From 1313fa02a5b2bfe61ee6702696600fc148ec2d6e Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Gary Ching-Pang Lin <glin@suse.com>
 Date: Tue, 4 Nov 2014 15:50:03 +0800
-Subject: [PATCH 01/10] Fix the potential buffer overflow
+Subject: [PATCH] Fix the potential buffer overflow
 
 Signed-off-by: Gary Ching-Pang Lin <glin@suse.com>
 ---
@@ -9,7 +9,7 @@ Signed-off-by: Gary Ching-Pang Lin <glin@suse.com>
  1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index 5b34f22fd98..93fb6fabcab 100644
+index 5b34f22..93fb6fa 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -1743,7 +1743,7 @@ set_toggle (const char * VarName, uint32_t state)
@@ -31,6 +31,3 @@ index 5b34f22fd98..93fb6fabcab 100644
  
  	tvar.mok_toggle_state = state;
  
--- 
-2.17.1
-

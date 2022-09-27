@@ -1,4 +1,4 @@
-From 678895d781125544df91432861fadcae8d1c7a80 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Mon, 17 Aug 2020 14:18:31 -0400
 Subject: [PATCH] initial mok-variables code
@@ -12,11 +12,11 @@ Resolves: rhbz#1868820
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- src/mokutil.c | 177 +++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 153 insertions(+), 24 deletions(-)
+ src/mokutil.c | 175 ++++++++++++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 151 insertions(+), 24 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index b5080107600..d2fcdc9da0e 100644
+index ac15c73..838599c 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -229,6 +229,63 @@ signature_size (const efi_guid_t *hash_type)
@@ -238,6 +238,3 @@ index b5080107600..d2fcdc9da0e 100644
  static int
  is_valid_request (const efi_guid_t *type, void *mok, uint32_t mok_size,
  		  MokRequest req)
--- 
-2.26.2
-
