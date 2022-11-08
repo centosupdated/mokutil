@@ -10,4 +10,4 @@ Patch0009: 0009-list_keys_in_var-check-errno-correctly-not-ret-twice.patch
 Patch0010: 0010-generate_hash-generate_pw_hash-don-t-use-strlen-for-.patch
 Patch0011: 0011-Fix-a-integer-comparison-sign-issue.patch
 Patch0012: 0012-initial-mok-variables-code.patch
-Patch0013: 0013-SBAT-revocation-update-support.patch
+Patch0013: 0013-mokutil-enable-setting-fallback-verbosity-and-norebo.patch
