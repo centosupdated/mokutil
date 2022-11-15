@@ -13,7 +13,7 @@ Signed-off-by: Gary Lin <glin@suse.com>
  1 file changed, 7 insertions(+), 80 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index 252dc7a..563e585 100644
+index b66c1b8..e811266 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -76,7 +76,6 @@
@@ -24,7 +24,7 @@ index 252dc7a..563e585 100644
  #define IGNORE_DB          (1 << 18)
  #define USE_DB             (1 << 19)
  #define MOKX               (1 << 20)
-@@ -95,8 +94,6 @@ typedef unsigned long efi_status_t;
+@@ -94,8 +93,6 @@ typedef unsigned long efi_status_t;
  typedef uint8_t  efi_bool_t;
  typedef wchar_t efi_char16_t;		/* UNICODE character */
  
@@ -33,7 +33,7 @@ index 252dc7a..563e585 100644
  typedef enum {
  	DELETE_MOK = 0,
  	ENROLL_MOK,
-@@ -182,7 +179,6 @@ print_help ()
+@@ -180,7 +177,6 @@ print_help ()
  	printf ("Supplimentary Options:\n");
  	printf ("  --hash-file <hash file>\t\tUse the specific password hash\n");
  	printf ("  --root-pw\t\t\t\tUse the root password\n");
@@ -41,7 +41,7 @@ index 252dc7a..563e585 100644
  	printf ("  --mokx\t\t\t\tManipulate the MOK blacklist\n");
  }
  
-@@ -814,32 +810,6 @@ error:
+@@ -736,32 +732,6 @@ error:
  	return ret;
  }
  
@@ -74,7 +74,7 @@ index 252dc7a..563e585 100644
  static void
  generate_salt (char salt[], unsigned int salt_size)
  {
-@@ -979,7 +949,6 @@ update_request (void *new_list, int list_len, MokRequest req,
+@@ -901,7 +871,6 @@ update_request (void *new_list, int list_len, MokRequest req,
  	size_t data_size;
  	const char *req_name, *auth_name;
  	pw_crypt_t pw_crypt;
@@ -82,7 +82,7 @@ index 252dc7a..563e585 100644
  	char *password = NULL;
  	unsigned int pw_len;
  	int auth_ret;
-@@ -1028,12 +997,7 @@ update_request (void *new_list, int list_len, MokRequest req,
+@@ -950,12 +919,7 @@ update_request (void *new_list, int list_len, MokRequest req,
  			goto error;
  		}
  
@@ -96,7 +96,7 @@ index 252dc7a..563e585 100644
  		if (auth_ret < 0) {
  			fprintf (stderr, "Couldn't generate hash\n");
  			goto error;
-@@ -1069,13 +1033,8 @@ update_request (void *new_list, int list_len, MokRequest req,
+@@ -991,13 +955,8 @@ update_request (void *new_list, int list_len, MokRequest req,
  	}
  
  	/* Write MokAuth, MokDelAuth, MokXAuth, or MokXDelAuth */
@@ -112,7 +112,7 @@ index 252dc7a..563e585 100644
  
  	if (efi_set_variable (efi_guid_shim, auth_name, data, data_size,
  			      attributes, S_IRUSR | S_IWUSR) < 0) {
-@@ -1904,26 +1863,16 @@ set_password (const char *hash_file, const int root_pw, const int clear)
+@@ -1750,26 +1709,16 @@ set_password (const char *hash_file, const int root_pw, const int clear)
  			goto error;
  		}
  
@@ -143,7 +143,7 @@ index 252dc7a..563e585 100644
  	uint32_t attributes = EFI_VARIABLE_NON_VOLATILE
  			      | EFI_VARIABLE_BOOTSERVICE_ACCESS
  			      | EFI_VARIABLE_RUNTIME_ACCESS;
-@@ -2301,8 +2250,6 @@ main (int argc, char *argv[])
+@@ -2147,8 +2096,6 @@ main (int argc, char *argv[])
  	DBName db_name = MOK_LIST_RT;
  	int ret = -1;
  
@@ -152,7 +152,7 @@ index 252dc7a..563e585 100644
  	if (!efi_variables_supported ()) {
  		fprintf (stderr, "EFI variables are not supported on this system\n");
  		exit (1);
-@@ -2329,7 +2276,6 @@ main (int argc, char *argv[])
+@@ -2175,7 +2122,6 @@ main (int argc, char *argv[])
  			{"hash-file",          required_argument, 0, 'f'},
  			{"generate-hash",      optional_argument, 0, 'g'},
  			{"root-pw",            no_argument,       0, 'P'},
@@ -160,7 +160,7 @@ index 252dc7a..563e585 100644
  			{"ignore-db",          no_argument,       0, 0  },
  			{"use-db",             no_argument,       0, 0  },
  			{"mok",                no_argument,       0, 'm'},
-@@ -2531,10 +2477,6 @@ main (int argc, char *argv[])
+@@ -2374,10 +2320,6 @@ main (int argc, char *argv[])
  		case 'x':
  			command |= EXPORT;
  			break;
@@ -171,7 +171,7 @@ index 252dc7a..563e585 100644
  		case 'm':
  			db_name = MOK_LIST_RT;
  			break;
-@@ -2555,9 +2497,6 @@ main (int argc, char *argv[])
+@@ -2398,9 +2340,6 @@ main (int argc, char *argv[])
  		}
  	}
  
@@ -181,7 +181,7 @@ index 252dc7a..563e585 100644
  	if (hash_file && use_root_pw)
  		command |= HELP;
  
-@@ -2593,22 +2532,18 @@ main (int argc, char *argv[])
+@@ -2436,22 +2375,18 @@ main (int argc, char *argv[])
  			ret = list_keys_in_var ("MokDel", efi_guid_shim);
  			break;
  		case IMPORT:
@@ -204,7 +204,7 @@ index 252dc7a..563e585 100644
  			ret = issue_hash_request (hash_str, DELETE_MOK,
  						  hash_file, use_root_pw);
  			break;
-@@ -2623,11 +2558,9 @@ main (int argc, char *argv[])
+@@ -2466,11 +2401,9 @@ main (int argc, char *argv[])
  			ret = export_db_keys (db_name);
  			break;
  		case PASSWORD:
@@ -216,7 +216,7 @@ index 252dc7a..563e585 100644
  			ret = set_password (NULL, 0, 1);
  			break;
  		case DISABLE_VALIDATION:
-@@ -2643,7 +2576,6 @@ main (int argc, char *argv[])
+@@ -2486,7 +2419,6 @@ main (int argc, char *argv[])
  			ret = test_key (ENROLL_MOK, key_file);
  			break;
  		case RESET:
@@ -224,7 +224,7 @@ index 252dc7a..563e585 100644
  			ret = reset_moks (ENROLL_MOK, hash_file, use_root_pw);
  			break;
  		case GENERATE_PW_HASH:
-@@ -2662,22 +2594,18 @@ main (int argc, char *argv[])
+@@ -2505,22 +2437,18 @@ main (int argc, char *argv[])
  			ret = list_keys_in_var ("MokXDel", efi_guid_shim);
  			break;
  		case IMPORT | MOKX:
@@ -247,7 +247,7 @@ index 252dc7a..563e585 100644
  			ret = issue_hash_request (hash_str, DELETE_BLACKLIST,
  						  hash_file, use_root_pw);
  			break;
-@@ -2688,7 +2616,6 @@ main (int argc, char *argv[])
+@@ -2531,7 +2459,6 @@ main (int argc, char *argv[])
  			ret = revoke_request (DELETE_BLACKLIST);
  			break;
  		case RESET | MOKX:

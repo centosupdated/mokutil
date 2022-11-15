@@ -1,12 +1,12 @@
 Name:           mokutil
 Version:        0.4.0
-Release:        8%{?dist}.1
+Release:        9%{?dist}
 Epoch:          2
 Summary:        Tool to manage UEFI Secure Boot MoK Keys
 License:        GPLv3+
 URL:            https://github.com/lcp/mokutil
 ExclusiveArch:  %{ix86} x86_64 aarch64
-BuildRequires: make
+BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  autoconf automake gnu-efi git openssl-devel openssl
 BuildRequires:  efivar-devel >= 31-1
@@ -50,9 +50,9 @@ make PREFIX=%{_prefix} LIBDIR=%{_libdir} DESTDIR=%{buildroot} install
 %{_datadir}/bash-completion/completions/mokutil
 
 %changelog
-* Wed Jun 01 2022 Robbie Harwood <rharwood@redhat.com> - 2:0.4.0-8.el9_0.1
-- Support sbat revocation and setting policy
-- Related: CVE-2022-28737
+* Mon Mar 28 2022 Robbie Harwood <rharwood@redhat.com> - 2:0.4.0-9
+- Add ability to change fallback verbose mode
+- Resolves: #2069296
 
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2:0.4.0-8
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags

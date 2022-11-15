@@ -14,10 +14,10 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  1 file changed, 151 insertions(+), 24 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index 0c25ae5..252dc7a 100644
+index dba77c9..9153b10 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
-@@ -251,6 +251,63 @@ signature_size (const efi_guid_t *hash_type)
+@@ -247,6 +247,63 @@ signature_size (const efi_guid_t *hash_type)
  	return 0;
  }
  
@@ -81,7 +81,7 @@ index 0c25ae5..252dc7a 100644
  static MokListNode*
  build_mok_list (void *data, unsigned long data_size, uint32_t *mok_num)
  {
-@@ -622,25 +679,44 @@ static int
+@@ -618,25 +675,44 @@ static int
  list_keys_in_var (const char *var_name, const efi_guid_t guid)
  {
  	uint8_t *data = NULL;
@@ -138,7 +138,7 @@ index 0c25ae5..252dc7a 100644
  }
  
  static int
-@@ -1039,22 +1115,15 @@ is_valid_cert (void *cert, uint32_t cert_size)
+@@ -998,22 +1074,15 @@ is_valid_cert (void *cert, uint32_t cert_size)
  }
  
  static int
@@ -165,7 +165,7 @@ index 0c25ae5..252dc7a 100644
  		return 0;
  
  	list = build_mok_list (var_data, var_data_size, &node_num);
-@@ -1087,11 +1156,69 @@ is_duplicate (const efi_guid_t *type, const void *data, const uint32_t data_size
+@@ -1046,11 +1115,69 @@ is_duplicate (const efi_guid_t *type, const void *data, const uint32_t data_size
  done:
  	if (list)
  		free (list);

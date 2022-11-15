@@ -22,7 +22,7 @@ Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
  1 file changed, 36 insertions(+), 8 deletions(-)
 
 diff --git a/src/mokutil.c b/src/mokutil.c
-index 563e585..3fdc791 100644
+index 9153b10..0fd2dc3 100644
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
 @@ -405,8 +405,10 @@ print_x509 (char *cert, int cert_size)

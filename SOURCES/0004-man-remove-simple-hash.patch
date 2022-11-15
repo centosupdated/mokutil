@@ -11,7 +11,7 @@ Signed-off-by: Gary Lin <glin@suse.com>
  1 file changed, 6 insertions(+), 13 deletions(-)
 
 diff --git a/man/mokutil.1 b/man/mokutil.1
-index 4462987..1f82ff1 100644
+index 25fe8b4..7cee5da 100644
 --- a/man/mokutil.1
 +++ b/man/mokutil.1
 @@ -15,11 +15,11 @@ mokutil \- utility to manipulate machine owner keys
@@ -64,7 +64,7 @@ index 4462987..1f82ff1 100644
  .br
  \fBmokutil\fR [--set-verbosity (\fItrue\fR | \fIfalse\fR)]
  .br
-@@ -138,11 +136,6 @@ Use the password hash from a specific file
+@@ -136,11 +134,6 @@ Use the password hash from a specific file
  \fB-P, --root-pw\fR
  Use the root password hash from /etc/shadow
  .TP
