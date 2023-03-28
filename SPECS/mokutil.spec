@@ -1,17 +1,24 @@
 Name:           mokutil
-Version:        0.4.0
-Release:        9%{?dist}
+Version:        0.6.0
+Release:        4%{?dist}
 Epoch:          2
 Summary:        Tool to manage UEFI Secure Boot MoK Keys
 License:        GPLv3+
 URL:            https://github.com/lcp/mokutil
-ExclusiveArch:  %{ix86} x86_64 aarch64
-BuildRequires:  make
-BuildRequires:  gcc
-BuildRequires:  autoconf automake gnu-efi git openssl-devel openssl
-BuildRequires:  efivar-devel >= 31-1
-Source0:        https://github.com/lcp/mokutil/archive/%{version}.tar.gz
+Source0:        https://github.com/lcp/mokutil/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        mokutil.patches
+ExclusiveArch:  %{ix86} x86_64 aarch64 %{arm}
+
+BuildRequires:  autoconf
+BuildRequires:  automake
+BuildRequires:  efivar-devel >= 31-1
+BuildRequires:  gcc
+BuildRequires:  git
+BuildRequires:  gnu-efi
+BuildRequires:  keyutils-libs-devel
+BuildRequires:  make
+BuildRequires:  openssl
+BuildRequires:  openssl-devel
 Conflicts:      shim < 0.8-1%{?dist}
 Obsoletes:      mokutil < 0.2.0
 
@@ -22,27 +29,17 @@ mokutil provides a tool to manage keys for Secure Boot through the MoK
 ("Machine's Own Keys") mechanism.
 
 %prep
-%setup -q -n %{name}-%{version}
-git init
-git config user.email "%{name}-owner@fedoraproject.org"
-git config user.name "Fedora Ninjas"
-git add .
-git commit -a -q -m "%{version} baseline."
-git am %{patches} </dev/null
-git config --unset user.email
-git config --unset user.name
+%autosetup -S git_am -b 0 -T
 
 %build
 ./autogen.sh
 %configure
-make %{?_smp_mflags}
+%{make_build}
 
 %install
-rm -rf %{buildroot}
-make PREFIX=%{_prefix} LIBDIR=%{_libdir} DESTDIR=%{buildroot} install
+%{make_install}
 
 %files
-%{!?_licensedir:%global license %%doc}
 %license COPYING
 %doc README
 %{_bindir}/mokutil
@@ -50,6 +47,23 @@ make PREFIX=%{_prefix} LIBDIR=%{_libdir} DESTDIR=%{buildroot} install
 %{_datadir}/bash-completion/completions/mokutil
 
 %changelog
+* Thu Oct 27 2022 Robbie Harwood <rharwood@redhat.com> - 2:0.6.0-4
+- Sync with Fedora at same NVR
+- Resolves: #2084621
+
+* Wed Jun 01 2022 Peter Jones <pjones@redhat.com> - 2:0.5.0-3
+- Add support for "mokutil --list-sbat-revocations" and
+  "mokutil --set-sbat-policy"
+  Related: CVE-2022-28737
+
+* Thu May 05 2022 Robbie Harwood <rharwood@redhat.com> - 2:0.5.0-2
+- Add git to buildrequires
+- Resolves: #2081474
+
+* Thu May 05 2022 Robbie Harwood <rharwood@redhat.com> - 2:0.5.0-1
+- New upstream version (0.5.0)
+- Resolves: #2081474
+
 * Mon Mar 28 2022 Robbie Harwood <rharwood@redhat.com> - 2:0.4.0-9
 - Add ability to change fallback verbose mode
 - Resolves: #2069296

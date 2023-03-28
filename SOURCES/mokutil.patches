@@ -1,9 +1,4 @@
-Patch0001: 0001-Avoid-taking-pointer-to-packed-struct.patch
-Patch0002: 0002-Fix-a-integer-comparison-sign-issue.patch
-Patch0003: 0003-mokutil-remove-simple-hash.patch
-Patch0004: 0004-man-remove-simple-hash.patch
-Patch0005: 0005-mokutil-adjust-the-command-bits.patch
-Patch0006: 0006-mokutil-Add-option-to-print-the-UEFI-SBAT-variable-c.patch
-Patch0007: 0007-mokutil-add-mok-variables-parsing-support.patch
-Patch0008: 0008-mokutil-use-EVP_Digest-functions-instead-of-the-depr.patch
-Patch0009: 0009-mokutil-enable-setting-fallback-verbosity-and-norebo.patch
+Patch0001: 0001-Show-usage-instead-of-aborting-on-bad-flags.patch
+Patch0002: 0002-mokutil-bugfix-del-unused-opt-s.patch
+Patch0003: 0003-Fix-leak-of-list-in-delete_data_from_req_var.patch
+Patch0004: 0004-Fix-leak-of-fd-in-mok_get_variable.patch
